@@ -184,7 +184,7 @@ export function Footer() {
           href="https://activeagency.pro/work/metal-posters"
           target="_blank"
           rel="noopener noreferrer"
-          aria-label="Website by ACT Agency — view the Metal Posters case study"
+          aria-label="Website by Active Agency — view the Metal Posters case study"
           style={{
             fontFamily: "'Inter', sans-serif",
             fontSize: 10,
@@ -195,7 +195,7 @@ export function Footer() {
         >
           WEBSITE BY{" "}
           <span style={{ color: "var(--copper)", fontWeight: 700 }}>
-            ACT AGENCY
+            ACTIVE AGENCY
           </span>
         </a>
       </div>
