@@ -5,10 +5,7 @@ const TABS = [
   "Islamic",
   "Motivational",
   "Gaming",
-  "Superheroes",
   "Movies",
-  "Abstract",
-  "Custom",
 ];
 
 export function CategoryTabs({

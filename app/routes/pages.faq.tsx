@@ -50,7 +50,7 @@ const FAQ_SECTIONS = [
       },
       {
         q: "Is it possible to make a return or swap of the product?",
-        a: "We accept returns and exchanges only for damaged or defective items. Returns must be initiated within 7 days of receiving the product. Please contact us at support@metalposters.pk with your order number and photos of the issue. Due to the custom-made nature of our products, we cannot accept returns for items that are not damaged or defective.",
+        a: "We accept returns and exchanges only for damaged or defective items. Returns must be initiated within 7 days of receiving the product. Please contact us at metalposterpk@gmail.com with your order number and photos of the issue. Due to the custom-made nature of our products, we cannot accept returns for items that are not damaged or defective.",
       },
     ],
   },

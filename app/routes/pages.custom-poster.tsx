@@ -12,11 +12,11 @@ export const meta: MetaFunction = () => [
 ];
 
 const SIZES = [
-  { label: "A5", dimensions: '8" × 5.5"', price: 849, compareAt: 999 },
-  { label: "A4", dimensions: '8" × 11"', price: 1349, compareAt: 1499 },
-  { label: "A3", dimensions: '15" × 11"', price: 2499, compareAt: 2999 },
-  { label: "A2", dimensions: '23" × 15"', price: 4499, compareAt: 5499 },
-  { label: "A1", dimensions: '31" × 23"', price: 8250, compareAt: 9999 },
+  { label: "A5", dimensions: '8" × 5.5"', price: 1249 },
+  { label: "A4", dimensions: '8" × 11"', price: 1699 },
+  { label: "A3", dimensions: '15" × 11"', price: 3199 },
+  { label: "A2", dimensions: '23" × 15"', price: 6449 },
+  { label: "A1", dimensions: '31" × 23"', price: 12199 },
 ];
 
 const ORIENTATIONS = ["Portrait", "Landscape"] as const;
@@ -256,34 +256,6 @@ export default function CustomPosterPage() {
             }}
           >
             Rs {selectedSize.price.toLocaleString()}
-          </span>
-          <span
-            style={{
-              fontFamily: "'Inter', sans-serif",
-              fontSize: 16,
-              textDecoration: "line-through",
-              color: "var(--muted)",
-            }}
-          >
-            Rs {selectedSize.compareAt.toLocaleString()}
-          </span>
-          <span
-            style={{
-              background: "var(--terracotta)",
-              color: "white",
-              fontSize: 11,
-              fontWeight: 700,
-              padding: "3px 8px",
-              fontFamily: "'Inter', sans-serif",
-            }}
-          >
-            Save{" "}
-            {Math.round(
-              ((selectedSize.compareAt - selectedSize.price) /
-                selectedSize.compareAt) *
-                100,
-            )}
-            %
           </span>
         </div>
 

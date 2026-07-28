@@ -30,10 +30,10 @@ export default function RefundPolicy() {
           <li>
             To start a return, please contact us at{" "}
             <a
-              href="mailto:support@metalposters.pk"
+              href="mailto:metalposterpk@gmail.com"
               style={{ color: "var(--copper)" }}
             >
-              support@metalposters.pk
+              metalposterpk@gmail.com
             </a>
             , providing your order number and photos of the damaged or defective
             item. We reserve the right to refuse returns if these requirements
@@ -116,10 +116,10 @@ export default function RefundPolicy() {
           We are committed to ensuring you have a positive experience with us.
           If you have any questions or concerns, feel free to reach out to us at{" "}
           <a
-            href="mailto:support@metalposters.pk"
+            href="mailto:metalposterpk@gmail.com"
             style={{ color: "var(--copper)" }}
           >
-            support@metalposters.pk
+            metalposterpk@gmail.com
           </a>{" "}
           — we're here to assist you!
         </p>

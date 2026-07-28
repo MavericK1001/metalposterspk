@@ -125,6 +125,28 @@ export const ALL_PRODUCTS_QUERY = `#graphql
   ${PRODUCT_CARD_FRAGMENT}
 `;
 
+export const PRODUCTS_BY_QUERY = `#graphql
+  query ProductsByQuery(
+    $query: String!
+    $first: Int
+    $after: String
+    $sortKey: ProductSortKeys
+    $reverse: Boolean
+  ) {
+    products(
+      query: $query
+      first: $first
+      after: $after
+      sortKey: $sortKey
+      reverse: $reverse
+    ) {
+      nodes { ...ProductCard }
+      pageInfo { hasNextPage endCursor hasPreviousPage startCursor }
+    }
+  }
+  ${PRODUCT_CARD_FRAGMENT}
+`;
+
 export const RELATED_PRODUCTS_QUERY = `#graphql
   query RelatedProducts($productId: ID!, $count: Int!) {
     productRecommendations(productId: $productId) {

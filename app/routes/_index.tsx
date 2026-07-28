@@ -274,7 +274,7 @@ export default function Homepage() {
               </strong>
               . Magnetic mounting — no nails, no damage. Starting from{" "}
               <strong style={{ color: "#D4924A", fontWeight: 700 }}>
-                ₨ 849
+                ₨ 1,249
               </strong>
               .
             </p>

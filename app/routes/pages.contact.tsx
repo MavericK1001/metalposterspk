@@ -29,8 +29,8 @@ export default function ContactPage() {
         >
           <ContactCard
             title="Email"
-            value="support@metalposters.pk"
-            href="mailto:support@metalposters.pk"
+            value="metalposterpk@gmail.com"
+            href="mailto:metalposterpk@gmail.com"
           />
           <ContactCard
             title="WhatsApp"
@@ -52,7 +52,7 @@ export default function ContactPage() {
               const bodyText = encodeURIComponent(
                 `Name: ${fd.get("name")}\nPhone: ${fd.get("phone")}\nInquiry: ${fd.get("inquiry")}\n\n${fd.get("message")}`,
               );
-              window.location.href = `mailto:support@metalposters.pk?subject=${subject}&body=${bodyText}`;
+              window.location.href = `mailto:metalposterpk@gmail.com?subject=${subject}&body=${bodyText}`;
             }}
             style={{ display: "flex", flexDirection: "column", gap: 16 }}
           >

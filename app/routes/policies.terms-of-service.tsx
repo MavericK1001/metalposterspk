@@ -306,10 +306,10 @@ export default function TermsOfService() {
         <p>
           Questions about the Terms of Service should be sent to us at{" "}
           <a
-            href="mailto:support@metalposters.pk"
+            href="mailto:metalposterpk@gmail.com"
             style={{ color: "var(--copper)" }}
           >
-            support@metalposters.pk
+            metalposterpk@gmail.com
           </a>
         </p>
       </Section>

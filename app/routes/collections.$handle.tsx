@@ -7,7 +7,11 @@ import {
 import { useState } from "react";
 import type { LoaderFunctionArgs, MetaFunction } from "react-router";
 import { Pagination, getPaginationVariables } from "@shopify/hydrogen";
-import { COLLECTION_QUERY, ALL_PRODUCTS_QUERY } from "~/graphql/ProductQuery";
+import {
+  COLLECTION_QUERY,
+  ALL_PRODUCTS_QUERY,
+  PRODUCTS_BY_QUERY,
+} from "~/graphql/ProductQuery";
 import { ProductCard } from "~/components/ProductCard";
 import { getSortValuesFromParam, buildFilters } from "~/lib/utils";
 import { createContext } from "~/lib/hydrogen.server";
@@ -114,6 +118,28 @@ export async function loader({ params, request }: LoaderFunctionArgs) {
         ...paginationVariables,
       },
     });
+
+    if (!collection && handle === "motivational-metal-poster") {
+      const { products } = await storefront.query(PRODUCTS_BY_QUERY, {
+        variables: {
+          query: "tag:Motivational",
+          sortKey: toProductSortKey(sortKey),
+          reverse,
+          ...paginationVariables,
+        },
+      });
+
+      return {
+        collection: {
+          id: "motivational-metal-poster",
+          title: "Motivational Metal Poster",
+          description:
+            "Shop motivational metal posters in Pakistan with nationwide delivery and COD.",
+          handle,
+          products,
+        },
+      };
+    }
 
     if (!collection) throw new Response("Not found", { status: 404 });
 

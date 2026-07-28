@@ -268,10 +268,10 @@ export default function PrivacyPolicy() {
           Privacy Policy, or if you would like to exercise any of the rights
           available to you, please email us at{" "}
           <a
-            href="mailto:support@metalposters.pk"
+            href="mailto:metalposterpk@gmail.com"
             style={{ color: "var(--copper)" }}
           >
-            support@metalposters.pk
+            metalposterpk@gmail.com
           </a>
         </p>
       </Section>
