@@ -22,6 +22,23 @@ const LIMITED_COLLECTION_PRODUCT_COUNTS: Record<string, number> = {
   "animal-metal-poster": 3,
 };
 const COLLECTION_PRODUCT_LIMIT = 250;
+const FALLBACK_COLLECTIONS: Record<
+  string,
+  { title: string; description: string; productQuery: string }
+> = {
+  "car-posters": {
+    title: "Car Posters",
+    description:
+      "Shop automotive and car-themed metal posters in Pakistan with nationwide delivery and COD.",
+    productQuery: "tag:Cars",
+  },
+  "motivational-metal-poster": {
+    title: "Motivational Metal Poster",
+    description:
+      "Shop motivational metal posters in Pakistan with nationwide delivery and COD.",
+    productQuery: "tag:Motivational",
+  },
+};
 
 function normalizeProductConnection(
   connection: {
@@ -143,10 +160,11 @@ export async function loader({ params, request }: LoaderFunctionArgs) {
       },
     });
 
-    if (!collection && handle === "motivational-metal-poster") {
+    const fallbackCollection = FALLBACK_COLLECTIONS[handle];
+    if (!collection && fallbackCollection) {
       const { products } = await storefront.query(PRODUCTS_BY_QUERY, {
         variables: {
-          query: "tag:Motivational",
+          query: fallbackCollection.productQuery,
           sortKey: toProductSortKey(sortKey),
           reverse,
           ...paginationVariables,
@@ -155,10 +173,9 @@ export async function loader({ params, request }: LoaderFunctionArgs) {
 
       return {
         collection: {
-          id: "motivational-metal-poster",
-          title: "Motivational Metal Poster",
-          description:
-            "Shop motivational metal posters in Pakistan with nationwide delivery and COD.",
+          id: handle,
+          title: fallbackCollection.title,
+          description: fallbackCollection.description,
           handle,
           products: normalizeProductConnection(products),
         },
