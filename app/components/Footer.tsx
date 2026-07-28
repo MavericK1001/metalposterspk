@@ -180,16 +180,24 @@ export function Footer() {
             </Link>
           ))}
         </div>
-        <span
+        <a
+          href="https://activeagency.pro/work/metal-posters"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Website by ACT Agency — view the Metal Posters case study"
           style={{
             fontFamily: "'Inter', sans-serif",
             fontSize: 10,
             color: "#555",
             letterSpacing: 1,
+            textDecoration: "none",
           }}
         >
-          POWERED BY SHOPIFY HYDROGEN
-        </span>
+          WEBSITE BY{" "}
+          <span style={{ color: "var(--copper)", fontWeight: 700 }}>
+            ACT AGENCY
+          </span>
+        </a>
       </div>
     </footer>
   );
