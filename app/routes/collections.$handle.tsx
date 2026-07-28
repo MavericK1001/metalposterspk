@@ -6,7 +6,6 @@ import {
 } from "react-router";
 import { useState } from "react";
 import type { LoaderFunctionArgs, MetaFunction } from "react-router";
-import { Pagination, getPaginationVariables } from "@shopify/hydrogen";
 import {
   COLLECTION_QUERY,
   ALL_PRODUCTS_QUERY,
@@ -22,6 +21,30 @@ const HIDDEN_COLLECTION_HANDLES = new Set(["sports-poster"]);
 const LIMITED_COLLECTION_PRODUCT_COUNTS: Record<string, number> = {
   "animal-metal-poster": 3,
 };
+const COLLECTION_PRODUCT_LIMIT = 250;
+
+function normalizeProductConnection(
+  connection: {
+    nodes?: Array<{ id: string }>;
+    pageInfo?: Record<string, unknown>;
+  } | null | undefined,
+  limit = COLLECTION_PRODUCT_LIMIT,
+) {
+  const uniqueProducts = Array.from(
+    new Map((connection?.nodes ?? []).map((product) => [product.id, product])).values(),
+  ).slice(0, limit);
+
+  return {
+    ...connection,
+    nodes: uniqueProducts,
+    pageInfo: {
+      hasNextPage: false,
+      endCursor: null,
+      hasPreviousPage: false,
+      startCursor: null,
+    },
+  };
+}
 
 export const meta: MetaFunction<typeof loader> = ({ data }) => [
   {
@@ -57,14 +80,12 @@ export async function loader({ params, request }: LoaderFunctionArgs) {
   );
   const filters = buildFilters(url.searchParams);
   const collectionLimit = LIMITED_COLLECTION_PRODUCT_COUNTS[handle];
-  const paginationVariables = collectionLimit
-    ? {
-        first: collectionLimit,
-        last: null,
-        startCursor: null,
-        endCursor: null,
-      }
-    : getPaginationVariables(request, { pageBy: 24 });
+  const paginationVariables = {
+    first: collectionLimit ?? COLLECTION_PRODUCT_LIMIT,
+    last: null,
+    startCursor: null,
+    endCursor: null,
+  };
 
   try {
     // For "all", try the collection first, then fall back to products root query
@@ -80,7 +101,13 @@ export async function loader({ params, request }: LoaderFunctionArgs) {
             ...paginationVariables,
           },
         });
-        if (collection) return { collection };
+        if (collection) {
+          collection.products = normalizeProductConnection(
+            collection.products,
+            collectionLimit,
+          );
+          return { collection };
+        }
       } catch {
         // Fall through to products query
       }
@@ -100,15 +127,7 @@ export async function loader({ params, request }: LoaderFunctionArgs) {
           title: "All Products",
           description: "Browse our complete collection of metal posters.",
           handle: "all",
-          products: products ?? {
-            nodes: [],
-            pageInfo: {
-              hasNextPage: false,
-              endCursor: null,
-              hasPreviousPage: false,
-              startCursor: null,
-            },
-          },
+          products: normalizeProductConnection(products),
         },
       };
     }
@@ -141,25 +160,17 @@ export async function loader({ params, request }: LoaderFunctionArgs) {
           description:
             "Shop motivational metal posters in Pakistan with nationwide delivery and COD.",
           handle,
-          products,
+          products: normalizeProductConnection(products),
         },
       };
     }
 
     if (!collection) throw new Response("Not found", { status: 404 });
 
-    if (collectionLimit) {
-      collection.products.nodes = collection.products.nodes.slice(
-        0,
-        collectionLimit,
-      );
-      collection.products.pageInfo = {
-        hasNextPage: false,
-        endCursor: null,
-        hasPreviousPage: false,
-        startCursor: null,
-      };
-    }
+    collection.products = normalizeProductConnection(
+      collection.products,
+      collectionLimit,
+    );
 
     return { collection };
   } catch (e: any) {
@@ -336,63 +347,18 @@ export default function CollectionPage() {
       </div>
 
       {/* ─── Products grid ─── */}
-      <Pagination connection={collection.products}>
-        {({ nodes, NextLink, PreviousLink, isLoading }) => (
-          <>
-            <PreviousLink>
-              <span
-                style={{
-                  fontFamily: "'Inter', sans-serif",
-                  fontSize: 10,
-                  letterSpacing: 2,
-                  textTransform: "uppercase",
-                  padding: "6px 14px",
-                  border: "1px solid var(--mid)",
-                  color: "var(--muted)",
-                  textDecoration: "none",
-                  display: "inline-block",
-                  marginBottom: 16,
-                }}
-              >
-                ← LOAD PREVIOUS
-              </span>
-            </PreviousLink>
-
-            <div
-              className="product-grid"
-              style={{
-                display: "grid",
-                gridTemplateColumns: "repeat(4, 1fr)",
-                gap: 16,
-              }}
-            >
-              {nodes.map((product: any) => (
-                <ProductCard key={product.id} product={product} />
-              ))}
-            </div>
-
-            <div style={{ marginTop: 24, textAlign: "center" }}>
-              <NextLink>
-                <span
-                  style={{
-                    fontFamily: "'Inter', sans-serif",
-                    fontSize: 10,
-                    letterSpacing: 2,
-                    textTransform: "uppercase",
-                    padding: "6px 14px",
-                    background: "var(--ink)",
-                    color: "white",
-                    textDecoration: "none",
-                    display: "inline-block",
-                  }}
-                >
-                  {isLoading ? "LOADING..." : "LOAD MORE →"}
-                </span>
-              </NextLink>
-            </div>
-          </>
-        )}
-      </Pagination>
+      <div
+        className="product-grid"
+        style={{
+          display: "grid",
+          gridTemplateColumns: "repeat(4, 1fr)",
+          gap: 16,
+        }}
+      >
+        {collection.products.nodes.map((product: any) => (
+          <ProductCard key={product.id} product={product} />
+        ))}
+      </div>
 
       {/* ─── Filter Drawer ─── */}
       {drawerOpen && (
