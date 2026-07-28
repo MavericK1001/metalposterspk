@@ -94,14 +94,24 @@ export const COLLECTION_QUERY = `#graphql
   query Collection(
     $handle: String!
     $first: Int
-    $after: String
+    $last: Int
+    $startCursor: String
+    $endCursor: String
     $sortKey: ProductCollectionSortKeys
     $reverse: Boolean
     $filters: [ProductFilter!]
   ) {
     collection(handle: $handle) {
       id title description handle
-      products(first: $first, after: $after, sortKey: $sortKey, reverse: $reverse, filters: $filters) {
+      products(
+        first: $first
+        last: $last
+        before: $startCursor
+        after: $endCursor
+        sortKey: $sortKey
+        reverse: $reverse
+        filters: $filters
+      ) {
         nodes { ...ProductCard }
         pageInfo { hasNextPage endCursor hasPreviousPage startCursor }
       }
@@ -113,11 +123,20 @@ export const COLLECTION_QUERY = `#graphql
 export const ALL_PRODUCTS_QUERY = `#graphql
   query AllProducts(
     $first: Int
-    $after: String
+    $last: Int
+    $startCursor: String
+    $endCursor: String
     $sortKey: ProductSortKeys
     $reverse: Boolean
   ) {
-    products(first: $first, after: $after, sortKey: $sortKey, reverse: $reverse) {
+    products(
+      first: $first
+      last: $last
+      before: $startCursor
+      after: $endCursor
+      sortKey: $sortKey
+      reverse: $reverse
+    ) {
       nodes { ...ProductCard }
       pageInfo { hasNextPage endCursor hasPreviousPage startCursor }
     }
@@ -129,14 +148,18 @@ export const PRODUCTS_BY_QUERY = `#graphql
   query ProductsByQuery(
     $query: String!
     $first: Int
-    $after: String
+    $last: Int
+    $startCursor: String
+    $endCursor: String
     $sortKey: ProductSortKeys
     $reverse: Boolean
   ) {
     products(
       query: $query
       first: $first
-      after: $after
+      last: $last
+      before: $startCursor
+      after: $endCursor
       sortKey: $sortKey
       reverse: $reverse
     ) {

@@ -58,7 +58,12 @@ export async function loader({ params, request }: LoaderFunctionArgs) {
   const filters = buildFilters(url.searchParams);
   const collectionLimit = LIMITED_COLLECTION_PRODUCT_COUNTS[handle];
   const paginationVariables = collectionLimit
-    ? { first: collectionLimit, after: null }
+    ? {
+        first: collectionLimit,
+        last: null,
+        startCursor: null,
+        endCursor: null,
+      }
     : getPaginationVariables(request, { pageBy: 24 });
 
   try {
