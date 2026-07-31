@@ -1,7 +1,7 @@
 import { Image } from "@shopify/hydrogen";
 import { Link, useLoaderData } from "react-router";
 import type { LoaderFunctionArgs, MetaFunction } from "react-router";
-import { HOMEPAGE_FALLBACK_QUERY } from "~/graphql/ProductQuery";
+import { ALL_PRODUCTS_QUERY } from "~/graphql/ProductQuery";
 import { createContext } from "~/lib/hydrogen.server";
 
 export const meta: MetaFunction = () => [
@@ -30,11 +30,15 @@ export async function loader({ request }: LoaderFunctionArgs) {
   let products: any[] = [];
 
   try {
-    const result = await storefront.query(HOMEPAGE_FALLBACK_QUERY, {
-      variables: { count: 48 },
+    const result = await storefront.query(ALL_PRODUCTS_QUERY, {
+      variables: {
+        first: 48,
+        sortKey: "BEST_SELLING",
+        reverse: false,
+      },
     });
 
-    const found = result?.collection?.products?.nodes ?? [];
+    const found = result?.products?.nodes ?? [];
     const curated = SHOWCASE_HANDLES.map((handle) =>
       found.find((product: any) => product.handle === handle),
     ).filter(Boolean);
