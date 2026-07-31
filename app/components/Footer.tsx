@@ -7,7 +7,8 @@ const FOOTER_LINKS = [
   { label: "Cars", to: "/collections/car-posters" },
   { label: "Islamic", to: "/collections/islamic-posters" },
   { label: "Motivational", to: "/collections/motivational-metal-poster" },
-  { label: "Custom", to: "/pages/custom-poster" },
+  { label: "Custom Print", to: "/pages/custom-poster" },
+  { label: "Custom Shoot", to: "/pages/custom-shoot-posters" },
 ];
 
 const SUPPORT_LINKS = [
