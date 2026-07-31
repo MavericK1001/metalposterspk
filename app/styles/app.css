@@ -400,6 +400,9 @@ button, a {
   touch-action: pan-y;
   user-select: none;
   perspective: 1200px;
+  background:
+    linear-gradient(90deg, transparent, rgba(200, 135, 76, 0.025) 50%, transparent),
+    #08080a;
   border-top: 1px solid #292426;
   border-bottom: 1px solid #292426;
 }
@@ -421,11 +424,44 @@ button, a {
   transform: translateX(-50%);
   background: radial-gradient(
     ellipse at center,
-    rgba(200, 135, 76, 0.22) 0%,
-    rgba(200, 135, 76, 0.06) 38%,
+    rgba(200, 135, 76, 0.18) 0%,
+    rgba(200, 135, 76, 0.045) 38%,
     transparent 72%
   );
   filter: blur(18px);
+  pointer-events: none;
+}
+
+.shoot-wheel-wordmark {
+  position: absolute;
+  inset: 12% 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 4vw;
+  color: transparent;
+  font-family: 'Montserrat', sans-serif;
+  font-size: clamp(54px, 8vw, 132px);
+  font-weight: 700;
+  letter-spacing: -5px;
+  line-height: 0.8;
+  -webkit-text-stroke: 1px rgba(200, 135, 76, 0.13);
+  pointer-events: none;
+}
+
+.shoot-wheel-axis {
+  position: absolute;
+  top: 8%;
+  bottom: 5%;
+  left: 50%;
+  width: 1px;
+  background: linear-gradient(
+    to bottom,
+    transparent,
+    rgba(200, 135, 76, 0.22) 26%,
+    rgba(200, 135, 76, 0.12) 72%,
+    transparent
+  );
   pointer-events: none;
 }
 
@@ -455,16 +491,16 @@ button, a {
     transform 0.78s cubic-bezier(0.2, 0.82, 0.24, 1),
     opacity 0.45s ease,
     filter 0.55s ease;
-  filter: saturate(0.05) grayscale(1) brightness(0.42) contrast(1.1);
+  filter: saturate(0.04) grayscale(1) brightness(0.36) contrast(1.08) blur(0.7px);
   cursor: pointer;
 }
 
 .shoot-wheel-card.is-active {
-  filter: saturate(1) grayscale(0) brightness(1) contrast(1.03);
+  filter: saturate(1.04) grayscale(0) brightness(1.02) contrast(1.04) blur(0);
 }
 
 .shoot-wheel-card:not(.is-active):hover {
-  filter: saturate(0.28) grayscale(0.72) brightness(0.62);
+  filter: saturate(0.22) grayscale(0.78) brightness(0.54) blur(0.25px);
 }
 
 .shoot-wheel-image {
@@ -482,7 +518,8 @@ button, a {
   border-color: rgba(200, 135, 76, 0.7);
   box-shadow:
     0 42px 90px rgba(0, 0, 0, 0.72),
-    0 0 0 1px rgba(200, 135, 76, 0.18);
+    0 0 0 1px rgba(200, 135, 76, 0.18),
+    0 0 70px rgba(200, 135, 76, 0.12);
 }
 
 .shoot-wheel-image img {
@@ -516,6 +553,7 @@ button, a {
   min-height: 104px;
   padding: 22px 2px 18px;
   border-bottom: 1px solid #2b2628;
+  background: linear-gradient(90deg, rgba(200, 135, 76, 0.035), transparent 44%);
 }
 
 .shoot-wheel-caption > div:first-child {
@@ -538,6 +576,7 @@ button, a {
   font-family: 'Montserrat', sans-serif;
   font-size: clamp(16px, 2vw, 24px);
   line-height: 1.2;
+  text-transform: uppercase;
 }
 
 .shoot-wheel-caption a {
@@ -596,7 +635,7 @@ button, a {
 
 .shoot-wheel-hint {
   margin-top: 14px;
-  color: #5d5552;
+  color: #746863;
   font-size: 8px;
   font-weight: 700;
   letter-spacing: 2px;

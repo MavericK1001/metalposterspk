@@ -119,10 +119,10 @@ export default function CustomShootPostersPage() {
   }
 
   function handleWheel(event: ReactWheelEvent<HTMLDivElement>) {
-    const dominantDelta =
-      Math.abs(event.deltaX) > Math.abs(event.deltaY)
-        ? event.deltaX
-        : event.deltaY;
+    // Vertical gestures always belong to page scrolling. Rotate only when the
+    // user makes an unmistakably horizontal trackpad/wheel gesture.
+    if (Math.abs(event.deltaX) <= Math.abs(event.deltaY) * 1.25) return;
+    const dominantDelta = event.deltaX;
     const now = Date.now();
     if (Math.abs(dominantDelta) < 12 || now - lastWheelTime.current < 420) {
       return;
@@ -278,6 +278,11 @@ export default function CustomShootPostersPage() {
               onMouseLeave={() => setWheelPaused(false)}
             >
               <div className="shoot-wheel-light" aria-hidden="true" />
+              <div className="shoot-wheel-wordmark" aria-hidden="true">
+                <span>PRIVATE</span>
+                <span>EDITION</span>
+              </div>
+              <div className="shoot-wheel-axis" aria-hidden="true" />
               {products.map((product: any, index: number) => {
                 const offset = circularOffset(
                   index,
@@ -361,7 +366,7 @@ export default function CustomShootPostersPage() {
             </div>
 
             <p className="shoot-wheel-hint">
-              DRAG / SWIPE / SCROLL TO ROTATE
+              DRAG OR SWIPE HORIZONTALLY TO ROTATE
             </p>
           </div>
         ) : (
