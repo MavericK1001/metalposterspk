@@ -1,3 +1,10 @@
+import { useEffect, useRef, useState } from "react";
+import type {
+  CSSProperties,
+  KeyboardEvent as ReactKeyboardEvent,
+  PointerEvent as ReactPointerEvent,
+  WheelEvent as ReactWheelEvent,
+} from "react";
 import { Image } from "@shopify/hydrogen";
 import { Link, useLoaderData } from "react-router";
 import type { LoaderFunctionArgs, MetaFunction } from "react-router";
@@ -85,11 +92,83 @@ const INCLUDED = [
   "Premium aluminium poster with magnetic mount",
 ];
 
+function circularOffset(index: number, activeIndex: number, total: number) {
+  let offset = index - activeIndex;
+  const midpoint = total / 2;
+  if (offset > midpoint) offset -= total;
+  if (offset < -midpoint) offset += total;
+  return offset;
+}
+
 export default function CustomShootPostersPage() {
   const { products } = useLoaderData<typeof loader>();
+  const [activeIndex, setActiveIndex] = useState(0);
+  const [wheelPaused, setWheelPaused] = useState(false);
+  const dragStartX = useRef<number | null>(null);
+  const lastWheelTime = useRef(0);
   const heroProduct = products[0];
   const secondProduct = products[1];
   const thirdProduct = products[2];
+  const activeProduct = products[activeIndex];
+
+  function rotateWheel(direction: number) {
+    if (products.length < 2) return;
+    setActiveIndex(
+      (current) => (current + direction + products.length) % products.length,
+    );
+  }
+
+  function handleWheel(event: ReactWheelEvent<HTMLDivElement>) {
+    const dominantDelta =
+      Math.abs(event.deltaX) > Math.abs(event.deltaY)
+        ? event.deltaX
+        : event.deltaY;
+    const now = Date.now();
+    if (Math.abs(dominantDelta) < 12 || now - lastWheelTime.current < 420) {
+      return;
+    }
+    lastWheelTime.current = now;
+    rotateWheel(dominantDelta > 0 ? 1 : -1);
+  }
+
+  function handlePointerDown(event: ReactPointerEvent<HTMLDivElement>) {
+    dragStartX.current = event.clientX;
+    event.currentTarget.setPointerCapture(event.pointerId);
+    setWheelPaused(true);
+  }
+
+  function handlePointerMove(event: ReactPointerEvent<HTMLDivElement>) {
+    if (dragStartX.current === null) return;
+    const distance = event.clientX - dragStartX.current;
+    if (Math.abs(distance) < 54) return;
+    rotateWheel(distance < 0 ? 1 : -1);
+    dragStartX.current = event.clientX;
+  }
+
+  function handlePointerEnd(event: ReactPointerEvent<HTMLDivElement>) {
+    dragStartX.current = null;
+    if (event.currentTarget.hasPointerCapture(event.pointerId)) {
+      event.currentTarget.releasePointerCapture(event.pointerId);
+    }
+    setWheelPaused(false);
+  }
+
+  function handleWheelKeyboard(event: ReactKeyboardEvent<HTMLDivElement>) {
+    if (event.key === "ArrowLeft") {
+      event.preventDefault();
+      rotateWheel(-1);
+    }
+    if (event.key === "ArrowRight") {
+      event.preventDefault();
+      rotateWheel(1);
+    }
+  }
+
+  useEffect(() => {
+    if (wheelPaused || products.length < 2) return;
+    const timer = window.setInterval(() => rotateWheel(1), 5200);
+    return () => window.clearInterval(timer);
+  }, [wheelPaused, products.length]);
 
   return (
     <main className="shoot-page">
@@ -182,29 +261,108 @@ export default function CustomShootPostersPage() {
         </div>
 
         {products.length > 0 ? (
-          <div className="shoot-gallery">
-            {products.map((product: any, index: number) => (
-              <Link
-                to={`/products/${product.handle}`}
-                className={`shoot-gallery-card shoot-gallery-card-${index + 1}`}
-                key={product.id}
-              >
-                <div className="shoot-gallery-image poster-shine">
-                  <Image
-                    data={product.featuredImage}
-                    sizes="(max-width: 768px) 100vw, 33vw"
-                    loading="lazy"
-                  />
-                  <span className="shoot-gallery-index">
-                    {String(index + 1).padStart(2, "0")}
-                  </span>
+          <div className="shoot-wheel-shell">
+            <div
+              className="shoot-wheel"
+              role="region"
+              aria-roledescription="carousel"
+              aria-label="Editorial poster directions"
+              tabIndex={0}
+              onWheel={handleWheel}
+              onKeyDown={handleWheelKeyboard}
+              onPointerDown={handlePointerDown}
+              onPointerMove={handlePointerMove}
+              onPointerUp={handlePointerEnd}
+              onPointerCancel={handlePointerEnd}
+              onMouseEnter={() => setWheelPaused(true)}
+              onMouseLeave={() => setWheelPaused(false)}
+            >
+              <div className="shoot-wheel-light" aria-hidden="true" />
+              {products.map((product: any, index: number) => {
+                const offset = circularOffset(
+                  index,
+                  activeIndex,
+                  products.length,
+                );
+                const distance = Math.abs(offset);
+                const isActive = offset === 0;
+                const isVisible = distance <= 2;
+                const cardStyle = {
+                  "--wheel-x": `${offset * 27}vw`,
+                  "--wheel-y": `${distance * 72}px`,
+                  "--wheel-rotate": `${offset * 7}deg`,
+                  "--wheel-scale": Math.max(0.64, 1 - distance * 0.18),
+                  "--wheel-opacity": isVisible ? 1 : 0,
+                  zIndex: 10 - distance,
+                  pointerEvents: isVisible ? "auto" : "none",
+                } as CSSProperties;
+
+                return (
+                  <button
+                    type="button"
+                    className={`shoot-wheel-card${isActive ? " is-active" : ""}`}
+                    style={cardStyle}
+                    onClick={() => setActiveIndex(index)}
+                    aria-label={`${product.title}${isActive ? ", selected" : ""}`}
+                    aria-current={isActive ? "true" : undefined}
+                    key={product.id}
+                  >
+                    <span className="shoot-wheel-image poster-shine">
+                      <Image
+                        data={product.featuredImage}
+                        sizes="(max-width: 768px) 62vw, 30vw"
+                        loading={distance <= 1 ? "eager" : "lazy"}
+                      />
+                      <span className="shoot-wheel-number">
+                        {String(index + 1).padStart(2, "0")}
+                      </span>
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
+
+            <div className="shoot-wheel-caption" aria-live="polite">
+              <div>
+                <span>
+                  {String(activeIndex + 1).padStart(2, "0")} /{" "}
+                  {String(products.length).padStart(2, "0")}
+                </span>
+                <h3>{activeProduct?.title}</h3>
+                <Link to={`/products/${activeProduct?.handle}`}>
+                  VIEW ARTWORK ↗
+                </Link>
+              </div>
+
+              <div className="shoot-wheel-controls">
+                <button
+                  type="button"
+                  onClick={() => rotateWheel(-1)}
+                  aria-label="Previous poster"
+                >
+                  ←
+                </button>
+                <div className="shoot-wheel-dots" aria-hidden="true">
+                  {products.map((product: any, index: number) => (
+                    <span
+                      className={index === activeIndex ? "is-active" : ""}
+                      key={product.id}
+                    />
+                  ))}
                 </div>
-                <div className="shoot-gallery-meta">
-                  <span>{product.title}</span>
-                  <span>VIEW ARTWORK ↗</span>
-                </div>
-              </Link>
-            ))}
+                <button
+                  type="button"
+                  onClick={() => rotateWheel(1)}
+                  aria-label="Next poster"
+                >
+                  →
+                </button>
+              </div>
+            </div>
+
+            <p className="shoot-wheel-hint">
+              DRAG / SWIPE / SCROLL TO ROTATE
+            </p>
           </div>
         ) : (
           <div className="shoot-gallery-empty">
