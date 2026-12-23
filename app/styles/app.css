@@ -103,15 +103,6 @@ button, a {
   z-index: 2;
 }
 
-/* Quick add slide up */
-.quick-add {
-  transform: translateY(100%);
-  transition: transform 0.18s;
-}
-.product-card:hover .quick-add {
-  transform: translateY(0);
-}
-
 /* ── Custom Shoot Posters ── */
 .shoot-page {
   overflow: hidden;

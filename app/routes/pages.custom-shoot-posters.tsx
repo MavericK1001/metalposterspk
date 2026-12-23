@@ -30,7 +30,7 @@ const SHOWCASE_HANDLES = [
 ];
 
 const WHATSAPP_URL =
-  "https://wa.me/923309995508?text=Hi!%20I%27d%20like%20to%20plan%20a%20custom%20shoot%20metal%20poster.%20Please%20share%20the%20next%20steps.";
+  "https://wa.me/923418825531?text=Hi!%20I%27d%20like%20to%20plan%20a%20custom%20shoot%20metal%20poster.%20Please%20share%20the%20next%20steps.";
 
 export async function loader({ request }: LoaderFunctionArgs) {
   const { storefront } = createContext(request);

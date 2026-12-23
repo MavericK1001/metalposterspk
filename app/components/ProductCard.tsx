@@ -1,5 +1,5 @@
-import { useState, useEffect } from "react";
-import { Link, useFetcher } from "react-router";
+import { useState } from "react";
+import { Link } from "react-router";
 import { Image } from "@shopify/hydrogen";
 import { PosterPreview } from "./PosterPreview";
 import { formatMoney } from "~/lib/utils";
@@ -42,8 +42,6 @@ const BADGE_TAGS: Record<string, { label: string; bg: string }> = {
 const SIZES = ["S", "M", "L", "XL"];
 
 export function ProductCard({ product }: { product: ProductCardProduct }) {
-  const fetcher = useFetcher();
-  const [added, setAdded] = useState(false);
   const [hovered, setHovered] = useState(false);
 
   const badge = product.tags
@@ -68,29 +66,6 @@ export function ProductCard({ product }: { product: ProductCardProduct }) {
 
   // Get second image for hover flip
   const secondImage = product.images?.nodes?.[1];
-
-  // Open cart drawer when quick-add completes
-  useEffect(() => {
-    if (fetcher.state === "idle" && fetcher.data?.cart) {
-      window.dispatchEvent(
-        new CustomEvent("open-cart", { detail: { cart: fetcher.data.cart } }),
-      );
-    }
-  }, [fetcher.state, fetcher.data]);
-
-  function handleQuickAdd(e: React.MouseEvent) {
-    e.preventDefault();
-    e.stopPropagation();
-    const variantId = variant?.id;
-    if (!variantId) return;
-
-    fetcher.submit(
-      { intent: "add-to-cart", variantId, quantity: "1" },
-      { method: "post", action: "/cart" },
-    );
-    setAdded(true);
-    setTimeout(() => setAdded(false), 1500);
-  }
 
   return (
     <Link
@@ -184,31 +159,6 @@ export function ProductCard({ product }: { product: ProductCardProduct }) {
             Only {qty} left
           </span>
         )}
-
-        {/* Quick Add */}
-        <button
-          type="button"
-          className="quick-add"
-          onClick={handleQuickAdd}
-          style={{
-            position: "absolute",
-            bottom: 0,
-            left: 0,
-            right: 0,
-            background: "var(--copper)",
-            color: "white",
-            border: "none",
-            padding: 11,
-            fontFamily: "'Inter', sans-serif",
-            fontSize: 10,
-            letterSpacing: 1,
-            textTransform: "uppercase",
-            fontWeight: 600,
-            cursor: "pointer",
-          }}
-        >
-          {added ? "ADDED ✓" : "QUICK ADD +"}
-        </button>
       </div>
 
       {/* Info */}
