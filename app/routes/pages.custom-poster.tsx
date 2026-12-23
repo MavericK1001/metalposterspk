@@ -53,7 +53,7 @@ export default function CustomPosterPage() {
   const whatsappMessage = encodeURIComponent(
     `Hi! I'd like to order a Custom Metal Poster.\n\nSize: ${selectedSize.label} (${selectedSize.dimensions})\nOrientation: ${orientation}\nPrice: Rs ${selectedSize.price.toLocaleString()}\n\nI'll share my design here.`,
   );
-  const whatsappLink = `https://wa.me/+923309995508?text=${whatsappMessage}`;
+  const whatsappLink = `https://wa.me/923418825531?text=${whatsappMessage}`;
 
   return (
     <div style={{ maxWidth: 900, margin: "0 auto", padding: "48px 24px" }}>
