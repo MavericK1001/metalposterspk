@@ -339,48 +339,6 @@ export default function Homepage() {
                 Custom Order
               </Link>
             </div>
-
-            {/* Social proof row */}
-            <div
-              className="hero-proof-row"
-              style={{
-                display: "flex",
-                alignItems: "center",
-                gap: 20,
-                paddingTop: 8,
-              }}
-            >
-              <div style={{ display: "flex", alignItems: "center", gap: 6 }}>
-                <span style={{ color: "#D4924A", fontSize: 14 }}>★★★★★</span>
-                <span
-                  style={{
-                    fontFamily: "'Inter', sans-serif",
-                    fontSize: 12,
-                    color: "rgba(217,217,217,0.5)",
-                  }}
-                >
-                  4.9 · 1,200+ orders
-                </span>
-              </div>
-              <div
-                style={{
-                  width: 1,
-                  height: 16,
-                  background: "rgba(255,255,255,0.1)",
-                }}
-              />
-              <span
-                style={{
-                  fontFamily: "'Inter', sans-serif",
-                  fontSize: 11,
-                  color: "rgba(217,217,217,0.4)",
-                  letterSpacing: 1,
-                  textTransform: "uppercase",
-                }}
-              >
-                Free delivery in Lahore
-              </span>
-            </div>
           </div>
 
           {/* RIGHT — floating poster stack */}

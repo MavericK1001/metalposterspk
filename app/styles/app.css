@@ -1338,12 +1338,6 @@ button, a {
     width: 100% !important;
     padding: 15px 20px !important;
   }
-  /* Social proof row: wrap & tighten */
-  .hero-proof-row {
-    flex-wrap: wrap !important;
-    gap: 8px !important;
-    padding-top: 4px !important;
-  }
   /* Hide social proof CTA button on mobile to prevent overflow */
   .social-proof-right a.btn-copper {
     display: none !important;
