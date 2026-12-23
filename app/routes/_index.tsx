@@ -711,125 +711,43 @@ export default function Homepage() {
         )}
       </section>
 
-      {/* ─── D. SOCIAL PROOF BANNER ─── */}
-      <section
-        className="social-proof"
-        style={{
-          display: "grid",
-          gridTemplateColumns: "1fr auto",
-          background: "var(--card)",
-          margin: "0 32px 48px",
-          border: "3px solid var(--card)",
-        }}
-      >
-        {/* Left */}
-        <div
-          className="social-proof-left"
-          style={{ background: "var(--copper)", padding: "36px 44px" }}
-        >
-          <div
-            className="social-proof-title"
-            style={{
-              fontFamily: "'Montserrat', sans-serif",
-              fontWeight: 700,
-              fontSize: 44,
-              color: "white",
-              lineHeight: 1,
-            }}
-          >
-            TRUSTED BY
+      <section className="print-banner" aria-labelledby="print-banner-heading">
+        <div className="print-banner-art">
+          {/* Replace this placeholder with a 1200 x 600 product photo. */}
+          <img
+            src="/stacked-metal-posters.webp"
+            width="1200"
+            height="600"
+            alt="Stacked metal prints with polished aluminium edges"
+            loading="lazy"
+          />
+        </div>
+        <h2 id="print-banner-heading">
+          REAL METAL. <span>REAL QUALITY.</span>
+        </h2>
+        <div className="print-banner-stats">
+          <div>
+            <svg viewBox="0 0 32 32" aria-hidden="true">
+              <circle cx="16" cy="16" r="14" />
+              <path d="M16 7v9l6 5" />
+            </svg>
+            <strong>48H</strong>
+            <span>PRINT TIME</span>
           </div>
-          <div
-            className="social-proof-number"
-            style={{
-              fontFamily: "'Montserrat', sans-serif",
-              fontWeight: 700,
-              fontSize: 52,
-              color: "white",
-              lineHeight: 1,
-            }}
-          >
-            12,000+
-          </div>
-          <div
-            style={{
-              fontFamily: "'Inter', sans-serif",
-              fontSize: 11,
-              color: "rgba(255,255,255,0.7)",
-              letterSpacing: 1,
-              textTransform: "uppercase",
-              marginTop: 10,
-            }}
-          >
-            Customers worldwide · Real metal · Real quality
+          <div>
+            <svg viewBox="0 0 32 32" aria-hidden="true">
+              <path d="M1 10 16 3l15 7-15 7zM1 16l15 7 15-7M1 22l15 7 15-7" />
+            </svg>
+            <strong>50+</strong>
+            <span>DESIGNS</span>
           </div>
         </div>
-
-        {/* Right */}
-        <div
-          className="social-proof-right"
-          style={{
-            padding: "36px 44px",
-            display: "flex",
-            alignItems: "center",
-            gap: 40,
-          }}
-        >
-          {[
-            { value: "4.9★", label: "AVG RATING" },
-            { value: "48H", label: "PRINT TIME" },
-            { value: "50+", label: "DESIGNS" },
-          ].map((stat, i) => (
-            <div
-              key={stat.label}
-              className="social-proof-stat"
-              style={{
-                textAlign: "center",
-                borderLeft: i > 0 ? "1px solid #444" : "none",
-                paddingLeft: i > 0 ? 40 : 0,
-              }}
-            >
-              <div
-                className="social-proof-stat-value"
-                style={{
-                  fontFamily: "'Montserrat', sans-serif",
-                  fontWeight: 700,
-                  fontSize: 40,
-                  color: "var(--copper)",
-                }}
-              >
-                {stat.value}
-              </div>
-              <div
-                style={{
-                  fontFamily: "'Inter', sans-serif",
-                  fontSize: 10,
-                  color: "var(--muted)",
-                  letterSpacing: 1,
-                }}
-              >
-                {stat.label}
-              </div>
-            </div>
-          ))}
-
-          <Link
-            to="/collections/all"
-            className="btn-copper"
-            style={{
-              padding: "14px 28px",
-              fontFamily: "'Inter', sans-serif",
-              fontSize: 11,
-              letterSpacing: 1,
-              textTransform: "uppercase",
-              textDecoration: "none",
-              fontWeight: 600,
-              whiteSpace: "nowrap",
-            }}
-          >
-            SHOP NOW →
-          </Link>
-        </div>
+        <Link to="/collections/all" className="print-banner-shop">
+          SHOP NOW
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M2 12h19m-7-7 7 7-7 7" />
+          </svg>
+        </Link>
       </section>
 
       {/* ─── E. ABOUT METAL POSTERS Q&A ─── */}
