@@ -1,0 +1,7 @@
+User-agent: *
+Disallow: /cart
+Disallow: /checkout
+Disallow: /account
+Disallow: /search
+
+Sitemap: https://www.metalposters.pk/sitemap.xml
