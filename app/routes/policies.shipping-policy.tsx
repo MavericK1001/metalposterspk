@@ -11,9 +11,7 @@ export default function ShippingPolicy() {
 
       <div style={body}>
         <p>
-          At Metal Posters, we prioritize secure and efficient delivery of your
-          high-quality wall-mounted metal posters. Below are the details of our
-          shipping process:
+          We deliver only to addresses within Pakistan.
         </p>
 
         <h2 style={sectionTitle}>Order Processing</h2>
@@ -36,31 +34,13 @@ export default function ShippingPolicy() {
         </ul>
 
         <h2 style={sectionTitle}>Delivery Times</h2>
-        <ul style={{ paddingLeft: 20 }}>
-          <li>
-            <strong>Standard Shipping:</strong> Delivered within 3–5 business
-            days (Within Pakistan).
-          </li>
-          <li>
-            <strong>International Shipping:</strong> Estimated delivery within
-            7–10 business days, depending on the destination.
-          </li>
-        </ul>
+        <p>Standard delivery takes 3–5 business days after dispatch.</p>
 
         <h2 style={sectionTitle}>Packaging &amp; Protection</h2>
         <p>
           Each order is carefully packed to ensure the safety of your metal
           poster. We use protective materials to prevent damage during transit.
         </p>
-
-        <h2 style={sectionTitle}>International Shipping</h2>
-        <ul style={{ paddingLeft: 20 }}>
-          <li>
-            We offer worldwide shipping! Please be aware that customs duties,
-            taxes, or additional fees are the responsibility of the customer.
-          </li>
-          <li>Delivery times may vary depending on the destination.</li>
-        </ul>
 
         <h2 style={sectionTitle}>Tracking Information</h2>
         <p>

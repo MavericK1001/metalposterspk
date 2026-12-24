@@ -36,7 +36,7 @@ export const meta: MetaFunction = () => [
   {
     name: "description",
     content:
-      "Premium aluminium posters. HD prints on brushed metal. No fading. No warping. Ships worldwide.",
+      "Premium aluminium posters. HD prints on brushed metal. No fading. No warping. Delivery within Pakistan only.",
   },
 ];
 

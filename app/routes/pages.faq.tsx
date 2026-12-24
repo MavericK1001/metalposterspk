@@ -42,11 +42,11 @@ const FAQ_SECTIONS = [
     items: [
       {
         q: "How long does delivery take?",
-        a: "All our products are made to order. Processing takes 1–2 business days. Standard shipping within Pakistan is 3–5 business days. International shipping is estimated at 7–10 business days depending on the destination. You'll receive tracking details via email once your order ships.",
+        a: "All our products are made to order. Processing takes 1–2 business days. We deliver only within Pakistan. Standard delivery takes 3–5 business days after dispatch. You'll receive tracking details via email once your order ships.",
       },
       {
         q: "Do you accept Cash on Delivery (COD)?",
-        a: "Yes, we accept Cash on Delivery for orders within Pakistan. COD is available for all standard orders. For international orders, we accept online payment methods only.",
+        a: "Yes, Cash on Delivery is available for all standard orders within Pakistan.",
       },
       {
         q: "Is it possible to make a return or swap of the product?",

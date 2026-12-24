@@ -54,12 +54,6 @@ export const PRODUCT_DETAIL_QUERY = `#graphql
           selectedOptions { name value }
         }
       }
-      metafields(identifiers: [
-        { namespace: "reviews", key: "rating" }
-        { namespace: "reviews", key: "count" }
-      ]) {
-        value namespace key
-      }
     }
   }
 `;

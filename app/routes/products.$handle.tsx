@@ -152,15 +152,6 @@ export default function ProductPage() {
     compareAt && parseFloat(compareAt.amount) > parseFloat(price.amount);
   const discount = hasDiscount ? discountPercent(price, compareAt) : 0;
 
-  const ratingMeta = product.metafields?.find(
-    (m: any) => m?.namespace === "reviews" && m?.key === "rating",
-  );
-  const countMeta = product.metafields?.find(
-    (m: any) => m?.namespace === "reviews" && m?.key === "count",
-  );
-  const rating = ratingMeta?.value ? parseFloat(ratingMeta.value) : 4.9;
-  const reviewCount = countMeta?.value ? parseInt(countMeta.value, 10) : 347;
-
   // Low stock
   const qtyAvailable = selectedVariant?.quantityAvailable;
   const lowStock =
@@ -207,11 +198,6 @@ export default function ProductPage() {
       availability: selectedVariant?.availableForSale
         ? "https://schema.org/InStock"
         : "https://schema.org/OutOfStock",
-    },
-    aggregateRating: {
-      "@type": "AggregateRating",
-      ratingValue: rating,
-      reviewCount: reviewCount,
     },
   };
 
@@ -482,20 +468,6 @@ export default function ProductPage() {
           >
             {product.title}
           </h1>
-
-          {/* Rating */}
-          <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
-            <span style={{ color: "var(--copper)", fontSize: 16 }}>★★★★★</span>
-            <span
-              style={{
-                fontFamily: "'Inter', sans-serif",
-                fontSize: 13,
-                color: "var(--muted)",
-              }}
-            >
-              {rating} · {reviewCount} reviews
-            </span>
-          </div>
 
           {/* Price */}
           <div style={{ display: "flex", alignItems: "baseline", gap: 10 }}>
