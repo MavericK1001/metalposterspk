@@ -11,8 +11,34 @@ import {
 } from "~/graphql/ProductQuery";
 import { createContext } from "~/lib/hydrogen.server";
 
+const socialImage = "https://www.metalposters.pk/images/metal-posters-social.jpg";
+
 export const meta: MetaFunction = () => [
   { title: "MetalPosters — Premium Metal Prints" },
+  { name: "robots", content: "max-image-preview:large" },
+  { property: "og:image", content: socialImage },
+  { property: "og:image:width", content: "1200" },
+  { property: "og:image:height", content: "630" },
+  { property: "og:image:type", content: "image/jpeg" },
+  {
+    property: "og:image:alt",
+    content: "BMW M3, Toyota Mark X and Mercedes AMG metal posters displayed on a wall",
+  },
+  { name: "twitter:card", content: "summary_large_image" },
+  { name: "twitter:image", content: socialImage },
+  {
+    "script:ld+json": {
+      "@context": "https://schema.org",
+      "@type": "WebPage",
+      url: "https://www.metalposters.pk/",
+      primaryImageOfPage: {
+        "@type": "ImageObject",
+        url: "https://www.metalposters.pk/images/metal-posters-pakistan.jpg",
+        width: 1200,
+        height: 1200,
+      },
+    },
+  },
 ];
 
 export async function loader({ request }: LoaderFunctionArgs) {
