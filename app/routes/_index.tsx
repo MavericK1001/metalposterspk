@@ -145,11 +145,11 @@ export default function Homepage() {
           <img
             className="scene"
             src="/images/hero.webp"
-            srcSet="/images/hero-small.webp 864w, /images/hero.webp 1716w"
-            sizes="(max-width: 714px) 158vw, (max-width: 900px) 1124px, 100vw"
-            width={1716}
-            height={916}
-            alt="BMW M3, ZEE MR 75 and BKB 63 metal prints on a stone ledge"
+            srcSet="/images/hero-small.webp 1150w, /images/hero.webp 1983w"
+            sizes="(max-width: 900px) 145vw, 100vw"
+            width={1983}
+            height={793}
+            alt="Three Mercedes-AMG and BMW M3 metal posters on a dark wall"
             fetchPriority="high"
           />
         </section>

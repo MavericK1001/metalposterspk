@@ -91,7 +91,7 @@
   position: relative;
   display: grid;
   align-items: center;
-  aspect-ratio: 1716/916;
+  aspect-ratio: 1983/793;
 }
 .mp-home .scene {
   color: transparent;
@@ -104,8 +104,8 @@
 .mp-home .copy {
   position: relative;
   z-index: 1;
-  margin-left: 4.3vw;
-  width: 34vw;
+  margin-left: 3.1vw;
+  width: 29.6vw;
 }
 .mp-home .tag {
   font-size: 0.94vw;
@@ -114,7 +114,7 @@
   font-weight: 700;
 }
 .mp-home h1 {
-  font-size: 5.57vw;
+  font-size: 5.25vw;
   font-weight: 800;
   letter-spacing: -0.055em;
   line-height: 1;
@@ -262,7 +262,7 @@
   .mp-home .scene {
     position: static;
     width: 100%;
-    height: min(84vw, 600px);
+    height: 58vw;
     object-position: right center;
     mask-image: linear-gradient(transparent, #000 14%);
   }
@@ -312,6 +312,10 @@
 @media (min-width: 901px) and (max-width: 1150px) {
   .mp-home .tag {
     font-size: 1vw;
+    letter-spacing: 0.12em;
+  }
+  .mp-home p {
+    font-size: clamp(14px, 1.5vw, 16px);
   }
   .mp-home .actions a {
     font-size: 1.04vw;
