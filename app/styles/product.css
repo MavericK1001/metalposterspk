@@ -423,3 +423,52 @@ body:has(.pd-layout dialog[open]) {
     letter-spacing: 0.04em;
   }
 }
+
+/* Compact desktop controls. The tablet and phone layouts keep their touch sizes. */
+@media (min-width: 1151px) {
+  .pd-info {
+    font-size: clamp(8px, 0.7vw, 16px);
+  }
+
+  .pd-category,
+  .pd-row > button {
+    min-height: 22px;
+  }
+
+  .pd-row,
+  .pd-sizes {
+    width: 50%;
+  }
+
+  .pd-options {
+    gap: 0.45vw;
+  }
+
+  .pd-options button {
+    min-width: 22px;
+    min-height: max(22px, 1.625vw);
+  }
+
+  .pd-actions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.55vw;
+  }
+
+  .pd-actions button {
+    min-height: max(25px, 1.9vw);
+  }
+
+  .pd-actions button + button {
+    margin-top: 0;
+  }
+
+  .pd-actions [role="alert"] {
+    grid-column: 1 / -1;
+  }
+
+  .pd-info details p,
+  .pd-info details a {
+    font-size: max(12px, 0.82em);
+  }
+}
