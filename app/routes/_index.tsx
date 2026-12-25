@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Link, useLoaderData } from "react-router";
-import type { LinksFunction, LoaderFunctionArgs, MetaFunction } from "react-router";
+import type { LoaderFunctionArgs, MetaFunction } from "react-router";
 import { Ticker } from "~/components/Ticker";
 import { ProductCard } from "~/components/ProductCard";
 import { CategoryTabs } from "~/components/CategoryTabs";
@@ -10,15 +10,6 @@ import {
   ALL_PRODUCTS_QUERY,
 } from "~/graphql/ProductQuery";
 import { createContext } from "~/lib/hydrogen.server";
-import homeStyles from "~/styles/home.css?url";
-
-export const links: LinksFunction = () => [
-  { rel: "stylesheet", href: homeStyles },
-  {
-    rel: "stylesheet",
-    href: "https://fonts.googleapis.com/css2?family=Montserrat:wght@400;800&display=swap",
-  },
-];
 
 const socialImage = "https://www.metalposters.pk/images/metal-posters-social.jpg";
 

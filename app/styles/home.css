@@ -22,6 +22,7 @@
   min-width: 42px;
   text-transform: inherit;
 }
+.mp-home nav a[aria-current="page"],
 .mp-home :is(a, button):hover {
   color: var(--copper);
 }

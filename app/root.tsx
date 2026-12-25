@@ -15,6 +15,7 @@ import {
 import type { LoaderFunctionArgs } from "react-router";
 import { getCart, setCartIdHeader } from "~/lib/cart.server";
 import { Layout } from "~/components/Layout";
+import { storefrontLinks } from "~/lib/storefrontLinks";
 import stylesheet from "~/styles/app.css?url";
 
 export const links: LinksFunction = () => [
@@ -38,6 +39,7 @@ export const links: LinksFunction = () => [
     href: "https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700&family=Inter:wght@400;500;600&display=swap",
   },
   { rel: "stylesheet", href: stylesheet },
+  ...storefrontLinks(),
 ];
 
 export const meta: MetaFunction = () => [
@@ -169,6 +171,9 @@ export function ErrorBoundary() {
             background: "#1E1E1E",
           }}
         >
+          <a href="/" aria-label="Metal Posters home" style={{ marginBottom: 24 }}>
+            <img src="/metalposters-white.svg" width={96} height={32} alt="" />
+          </a>
           <h1
             style={{
               fontFamily: "'Montserrat', sans-serif",

@@ -31,31 +31,39 @@ export const PRODUCT_CARD_FRAGMENT = `#graphql
   }
 `;
 
-export const PRODUCT_DETAIL_QUERY = `#graphql
-  query ProductDetail($handle: String!, $selectedOptions: [SelectedOptionInput!]!) {
-    product(handle: $handle) {
-      id title description productType tags
-      priceRange { minVariantPrice { amount currencyCode } }
-      compareAtPriceRange { minVariantPrice { amount currencyCode } }
-      images(first: 8) {
-        nodes { url altText width height }
-      }
-      options { name values }
-      selectedVariant: variantBySelectedOptions(selectedOptions: $selectedOptions) {
-        id availableForSale quantityAvailable
-        price { amount currencyCode }
-        compareAtPrice { amount currencyCode }
-        selectedOptions { name value }
-      }
-      variants(first: 250) {
-        nodes {
-          id availableForSale quantityAvailable
-          price { amount currencyCode }
-          selectedOptions { name value }
-        }
-      }
+const DETAIL_VARIANTS = `#graphql
+  fragment DetailVariants on ProductVariantConnection {
+    pageInfo { hasNextPage endCursor }
+    nodes {
+      id availableForSale quantityAvailable
+      price { amount currencyCode }
+      compareAtPrice { amount currencyCode }
+      selectedOptions { name value }
+      image { url altText width height }
     }
   }
+`;
+
+export const PRODUCT_DETAIL_QUERY = `#graphql
+  query ProductDetail($handle: String!) {
+    product(handle: $handle) {
+      id handle title description productType tags
+      collections(first: 20) { nodes { handle title } }
+      images(first: 250) { nodes { url altText width height } }
+      options { name values }
+      variants(first: 250) { ...DetailVariants }
+    }
+  }
+  ${DETAIL_VARIANTS}
+`;
+
+export const MORE_PRODUCT_VARIANTS = `#graphql
+  query MoreProductVariants($id: ID!, $after: String!) {
+    product(id: $id) {
+      variants(first: 250, after: $after) { ...DetailVariants }
+    }
+  }
+  ${DETAIL_VARIANTS}
 `;
 
 export const HOMEPAGE_PRODUCTS_QUERY = `#graphql
