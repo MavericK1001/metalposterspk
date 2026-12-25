@@ -43,7 +43,7 @@ export const links: LinksFunction = () => [
 ];
 
 export const meta: MetaFunction = () => [
-  { title: "MetalPosters — Premium Metal Prints" },
+  { title: "Metal Posters" },
   {
     name: "description",
     content:

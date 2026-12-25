@@ -14,7 +14,7 @@ import { createContext } from "~/lib/hydrogen.server";
 const socialImage = "https://www.metalposters.pk/images/metal-posters-social.jpg";
 
 export const meta: MetaFunction = () => [
-  { title: "MetalPosters — Premium Metal Prints" },
+  { title: "Metal Posters" },
   { name: "robots", content: "max-image-preview:large" },
   { property: "og:image", content: socialImage },
   { property: "og:image:width", content: "1200" },
