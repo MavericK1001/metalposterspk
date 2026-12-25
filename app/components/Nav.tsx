@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Link, NavLink, Form } from "react-router";
+import { Link, NavLink, Form, useMatch } from "react-router";
 import { useRootLoaderData } from "~/root";
 
 const NAV_LINKS = [
@@ -13,6 +13,7 @@ const NAV_LINKS = [
 ];
 
 export function Nav() {
+  const isHome = useMatch("/") !== null;
   const data = useRootLoaderData();
   const cartCount = data?.cart?.totalQuantity ?? 0;
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -23,7 +24,7 @@ export function Nav() {
 
   return (
     <nav
-      className="main-nav"
+      className={isHome ? "main-nav home-nav" : "main-nav"}
       style={{
         position: "sticky",
         top: 0,
@@ -61,17 +62,18 @@ export function Nav() {
           textDecoration: "none",
         }}
       >
+        {isHome && (
+          <img src="/metalposters-white.svg" alt="" width={54} height={18} />
+        )}
         <span
           style={{
             fontFamily: "'Montserrat', sans-serif",
-            fontSize: 18,
             fontWeight: 700,
-            letterSpacing: 3,
             color: "var(--white)",
             whiteSpace: "nowrap",
           }}
         >
-          METAL/POSTERS
+          {isHome ? "METAL POSTERS" : "METAL/POSTERS"}
         </span>
       </Link>
 

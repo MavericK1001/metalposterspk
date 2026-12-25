@@ -1073,6 +1073,67 @@ button, a {
 }
 
 /* ─── NAVIGATION ─── */
+.nav-logo {
+  font-size: 18px;
+  letter-spacing: 3px;
+}
+
+.home-nav .nav-logo {
+  gap: 0.5em;
+  font-size: clamp(14px, 1.5vw, 18px);
+  letter-spacing: 0.1em;
+  flex-shrink: 0;
+}
+
+.home-nav .nav-logo img {
+  width: 3em;
+  height: auto;
+}
+
+@media (768px < width <= 960px) {
+  .home-nav .nav-hamburger {
+    display: flex;
+  }
+
+  .home-nav .nav-links {
+    display: none;
+    position: absolute;
+    inset: 100% 0 auto;
+    margin: 0;
+    background: var(--ink);
+    border-block: 3px solid var(--copper);
+  }
+
+  .home-nav .nav-links-open {
+    display: flex;
+    justify-content: space-evenly;
+    height: 56px;
+  }
+}
+
+@media (960px < width <= 1280px) {
+  .home-nav .nav-link {
+    padding-inline: clamp(4px, 4vw - 34px, 16px) !important;
+  }
+
+  .home-nav .nav-search input {
+    width: clamp(72px, 35vw - 275px, 160px) !important;
+  }
+}
+
+@media (max-width: 480px) {
+  .home-nav .nav-logo {
+    font-size: clamp(11px, 3.6vw, 15px);
+    letter-spacing: 0.06em;
+    padding-inline: 8px 29px !important;
+  }
+
+  .home-nav .nav-hamburger,
+  .home-nav .nav-cart-btn {
+    padding-inline: 10px !important;
+  }
+}
+
 .nav-links {
   display: flex;
   align-items: stretch;
